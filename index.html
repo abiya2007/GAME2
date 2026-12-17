@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mind Quest: The 50-Level Challenge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Animated Ambient Background Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div id="app" class="app-shell">
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="screen-home" class="screen active">
+      <div class="home-container">
+        <div class="brand-badge">ADVENTURE &amp; PUZZLE EDITION</div>
+        <div class="logo-wrap">
+          <div class="hero-emblem" aria-hidden="true">
+            <div class="emblem-ring"></div>
+            <div class="emblem-core">🧠</div>
+          </div>
+          <h1 class="game-title">
+            <span class="title-main">Mind Quest</span>
+            <span class="title-sub">The 50-Level Challenge</span>
+          </h1>
+        </div>
+
+        <p class="home-tagline">
+          Solve clever puzzles, dodge traps, collect treasures, and conquer the Mind Core!
+        </p>
+
+        <!-- Player Summary Bar -->
+        <div class="home-stats-bar">
+          <div class="stat-pill">
+            <span class="stat-icon">🏆</span>
+            <div>
+              <div class="stat-label">Progress</div>
+              <div class="stat-value" id="home-progress">0 / 50</div>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">⭐</span>
+            <div>
+              <div class="stat-label">Stars</div>
+              <div class="stat-value" id="home-stars">0 / 150</div>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">🪙</span>
+            <div>
+              <div class="stat-label">Coins</div>
+              <div class="stat-value" id="home-coins">0</div>
+            </div>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-icon">💎</span>
+            <div>
+              <div class="stat-label">Score</div>
+              <div class="stat-value" id="home-score">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Menu Buttons -->
+        <nav class="home-menu" aria-label="Main Menu">
+          <button id="btn-play" class="btn btn-primary btn-xl">
+            <span class="btn-icon">▶</span>
+            <span id="btn-play-label">Play Level 1</span>
+          </button>
+          <div class="menu-grid">
+            <button id="btn-levels" class="btn btn-secondary">
+              <span class="btn-icon">🗺️</span>
+              <span>Level Selection</span>
+            </button>
+            <button id="btn-achievements" class="btn btn-secondary">
+              <span class="btn-icon">🏅</span>
+              <span>Achievements</span>
+            </button>
+            <button id="btn-instructions" class="btn btn-secondary">
+              <span class="btn-icon">📖</span>
+              <span>Instructions</span>
+            </button>
+            <button id="btn-settings" class="btn btn-secondary">
+              <span class="btn-icon">⚙️</span>
+              <span>Settings</span>
+            </button>
+          </div>
+          <button id="btn-exit" class="btn btn-ghost">
+            <span class="btn-icon">🚪</span>
+            <span>Exit Game</span>
+          </button>
+        </nav>
+
+        <footer class="home-footer">
+          <span>Controls: Arrow Keys / WASD &bull; Touch D-Pad / Swipe &bull; Progress Auto-Saved</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== LEVEL SELECTION SCREEN ==================== -->
+    <section id="screen-levels" class="screen">
+      <header class="screen-header">
+        <button class="btn btn-icon-text btn-back" data-nav="home">← Home</button>
+        <div class="header-title-group">
+          <h2>Level Selection</h2>
+          <p class="header-sub" id="levels-summary-text">Complete levels to unlock the next challenge</p>
+        </div>
+        <div class="header-stats">
+          <span class="mini-badge">⭐ <b id="levels-stars">0/150</b></span>
+          <span class="mini-badge">🪙 <b id="levels-coins">0</b></span>
+        </div>
+      </header>
+
+      <!-- Overall Progress Bar -->
+      <div class="progress-banner">
+        <div class="progress-banner-top">
+          <span>Overall Quest Progress</span>
+          <span id="levels-progress-pct">0% (0 / 50)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="levels-progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Chapter Tabs -->
+      <div class="chapter-filter-bar" id="chapter-filter-bar"></div>
+
+      <!-- Levels Grid Container -->
+      <div class="levels-scroll" id="levels-container"></div>
+    </section>
+
+    <!-- ==================== INSTRUCTIONS SCREEN ==================== -->
+    <section id="screen-instructions" class="screen">
+      <header class="screen-header">
+        <button class="btn btn-icon-text btn-back" data-nav="home">← Home</button>
+        <div class="header-title-group">
+          <h2>How to Play</h2>
+          <p class="header-sub">Everything you need to master all 50 levels</p>
+        </div>
+        <div></div>
+      </header>
+
+      <div class="panel-scroll">
+        <div class="guide-grid">
+          <div class="guide-card">
+            <h3>🎮 Controls &amp; Mind Anchor</h3>
+            <ul class="guide-list">
+              <li><b>Desktop:</b> <code>Arrow Keys</code> or <code>W A S D</code> to move.</li>
+              <li><b>Mind Anchor (<code>Space</code> / 🧠):</b> Drop a glowing Holographic Echo! Press again to <b>Recall</b> back to it—plus its <b>Chrono-Calm Aura</b> slows nearby Sentinels &amp; holds Pressure Plates!</li>
+              <li><b>Shortcuts:</b> <code>R</code> Restart &bull; <code>Z</code> Undo Move &bull; <code>H</code> Hint &bull; <code>P</code>/<code>Esc</code> Pause.</li>
+              <li><b>Mobile / Touch:</b> Use the on-screen <b>D-Pad</b>, <b>Mind</b> button, or <b>Swipe</b> anywhere on the board!</li>
+            </ul>
+          </div>
+
+          <div class="guide-card">
+            <h3>⭐ Scoring &amp; Stars</h3>
+            <ul class="guide-list">
+              <li><b>1 Star:</b> Reach the glowing Exit Portal.</li>
+              <li><b>2 Stars:</b> Collect all coins <b>OR</b> finish within Par Time.</li>
+              <li><b>3 Stars:</b> Collect all coins <b>AND</b> beat Par Time!</li>
+              <li><b>Speed Bonus:</b> Extra points &amp; coins for fast clears.</li>
+            </ul>
+          </div>
+
+          <div class="guide-card full-width">
+            <h3>🧩 Challenges Introduced Every 5 Levels</h3>
+            <div class="mechanics-grid">
+              <div class="mech-item">
+                <span class="mech-badge">Lv 1–5</span>
+                <div><b>Starlight Meadows:</b> Basic movement, coin routes, and reaching the portal.</div>
+              </div>
+              <div class="mech-item">
+                <span class="mech-badge">Lv 6–10</span>
+                <div><b>Golden Vaults:</b> Collect Gold &amp; Ruby Keys to unlock matching Doors.</div>
+              </div>
+              <div class="mech-item">
+                <span class="mech-badge">Lv 11–15</span>
+                <div><b>Clockwork Chambers:</b> Push Crates onto glowing Pressure Plates to open Energy Gates.</div>
+              </div>
+              <div class="mech-item">
+                <span class="mech-badge">Lv 16–20</span>
+                <div><b>Sentinel Ruins:</b> Dodge Static Spikes, Timed Spikes, and Patrol Sentinels.</div>
+              </div>
+              <div class="mech-item">
+                <span class="mech-badge">Lv 21–25</span>
+                <div><b>Frost &amp; Rift Caverns:</b> Slide on Slippery Ice and teleport through Warp Portals.</div>
+              </div>
+              <div class="mech-item">
+                <span class="mech-badge">Lv 26–30</span>
+                <div><b>Shattered Sanctum:</b> Cross Cracked Glass once and flip Blue/Red Phase Gates with Crystal Switches.</div>
+              </div>
+              <div class="mech-item">
+                <span class="mech-badge">Lv 31–35</span>
+                <div><b>Chrono Factory:</b> Ride Directional Conveyors and beat strict Countdown Timers!</div>
+              </div>
+              <div class="mech-item">
+                <span class="mech-badge">Lv 36–40</span>
+                <div><b>Prism Citadel:</b> Push Heavy Shield Blocks to intercept Laser Beams under time pressure.</div>
+              </div>
+              <div class="mech-item">
+                <span class="mech-badge">Lv 41–49</span>
+                <div><b>Expert Gauntlet &amp; Citadel:</b> Multi-mechanic combos testing every skill you learned!</div>
+              </div>
+              <div class="mech-item boss-mech">
+                <span class="mech-badge">Lv 50</span>
+                <div><b>Final Boss — The Mind Core:</b> Break all 3 Shield Nodes while dodging boss shockwaves &amp; lasers!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SETTINGS SCREEN ==================== -->
+    <section id="screen-settings" class="screen">
+      <header class="screen-header">
+        <button class="btn btn-icon-text btn-back" data-nav="home">← Home</button>
+        <div class="header-title-group">
+          <h2>Settings</h2>
+          <p class="header-sub">Customize audio, controls, and save data</p>
+        </div>
+        <div></div>
+      </header>
+
+      <div class="panel-scroll">
+        <div class="settings-card">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">🎵 Background Music</div>
+              <div class="setting-desc">Cheerful procedural adventure soundtrack</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-music" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">🔊 Sound Effects</div>
+              <div class="setting-desc">Coins, doors, switches, lasers &amp; win fanfare</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-sfx" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">🕹️ Show On-Screen D-Pad</div>
+              <div class="setting-desc">Great for mobile touchscreens or mouse play</div>
+            </div>
+            <select id="set-dpad" class="select-input">
+              <option value="auto">Auto (Mobile / Touch)</option>
+              <option value="always">Always Show</option>
+              <option value="off">Off (Keyboard / Swipe)</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">✨ Particle Effects</div>
+              <div class="setting-desc">Sparkles, bursts, and visual trails</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="set-particles" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-row danger-row">
+            <div>
+              <div class="setting-title">🗑️ Reset Save Progress</div>
+              <div class="setting-desc">Erase unlocked levels, stars, coins, and achievements</div>
+            </div>
+            <button id="btn-reset-save" class="btn btn-danger">Reset Progress</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS SCREEN ==================== -->
+    <section id="screen-achievements" class="screen">
+      <header class="screen-header">
+        <button class="btn btn-icon-text btn-back" data-nav="home">← Home</button>
+        <div class="header-title-group">
+          <h2>Achievements &amp; Rewards</h2>
+          <p class="header-sub" id="ach-summary">Unlock badges for bonus coins!</p>
+        </div>
+        <div class="header-stats">
+          <span class="mini-badge">🪙 <b id="ach-coins">0</b></span>
+        </div>
+      </header>
+
+      <div class="panel-scroll">
+        <div class="achievements-grid" id="achievements-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="screen-game" class="screen">
+      <header class="game-hud">
+        <div class="hud-left">
+          <button id="btn-pause" class="hud-btn" title="Pause (Esc/P)">⏸</button>
+          <div class="hud-level-info">
+            <div class="hud-level-tag" id="hud-chapter">Chapter 1</div>
+            <div class="hud-level-name" id="hud-level-name">Lv 1: First Steps</div>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="hud-stat" title="Hearts">
+            <span id="hud-hearts">❤️❤️❤️</span>
+          </div>
+          <div class="hud-stat" title="Coins collected in level">
+            <span>🪙</span> <span id="hud-coins">0/0</span>
+          </div>
+          <div class="hud-stat" id="hud-keys-wrap" title="Keys held" style="display:none;">
+            <span id="hud-keys">🔑 0</span>
+          </div>
+          <div class="hud-stat" title="Timer">
+            <span>⏱️</span> <span id="hud-timer">00:00</span>
+          </div>
+          <div class="hud-stat" title="Level Score">
+            <span>💎</span> <span id="hud-score">0</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-undo" class="hud-btn" title="Undo Move (Z)">↩️</button>
+          <button id="btn-hint" class="hud-btn hint-btn" title="Show Hint (H)">💡<span>Hint</span></button>
+          <button id="btn-restart" class="hud-btn" title="Restart Level (R)">🔄</button>
+          <button id="btn-mute-quick" class="hud-btn" title="Toggle Audio">🔊</button>
+        </div>
+      </header>
+
+      <!-- Tutorial / Hint Toast Banner -->
+      <div id="game-banner" class="game-banner hidden">
+        <span id="game-banner-icon">💡</span>
+        <span id="game-banner-text"></span>
+        <button id="game-banner-close" class="banner-close" aria-label="Dismiss">✕</button>
+      </div>
+
+      <!-- Boss HP Bar (Level 50 Only) -->
+      <div id="boss-hud" class="boss-hud hidden">
+        <div class="boss-hud-label">
+          <span>👾 THE MIND CORE</span>
+          <span id="boss-phase-text">3 Shields Remaining</span>
+        </div>
+        <div class="boss-hp-track">
+          <div class="boss-hp-fill" id="boss-hp-fill" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <!-- Main Game Canvas Area -->
+      <main class="canvas-stage" id="canvas-stage">
+        <canvas id="game-canvas"></canvas>
+      </main>
+
+      <!-- Mobile / Touch D-Pad -->
+      <div id="touch-controls" class="touch-controls hidden">
+        <div class="dpad">
+          <button class="dpad-btn dpad-up" data-dir="U" aria-label="Move Up">▲</button>
+          <button class="dpad-btn dpad-left" data-dir="L" aria-label="Move Left">◀</button>
+          <button class="dpad-btn dpad-right" data-dir="R" aria-label="Move Right">▶</button>
+          <button class="dpad-btn dpad-down" data-dir="D" aria-label="Move Down">▼</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXIT SCREEN ==================== -->
+    <section id="screen-exit" class="screen">
+      <div class="exit-card">
+        <div class="exit-emoji">🌟</div>
+        <h2>Thanks for Playing Mind Quest!</h2>
+        <p>Your progress, stars, coins, and achievements are safely saved in your browser.</p>
+        <div class="exit-stats">
+          <span>Levels Cleared: <b id="exit-levels">0 / 50</b></span>
+          <span>Total Score: <b id="exit-score">0</b></span>
+        </div>
+        <p class="exit-note">You may now close this browser tab, or jump right back in below.</p>
+        <button id="btn-return-home" class="btn btn-primary">Return to Home</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Pause Modal -->
+  <div id="modal-pause" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Game Paused</h2>
+      <p id="pause-level-label">Level 1</p>
+      <div class="modal-actions">
+        <button id="btn-resume" class="btn btn-primary">▶ Resume</button>
+        <button id="btn-pause-restart" class="btn btn-secondary">🔄 Restart Level</button>
+        <button id="btn-pause-levels" class="btn btn-secondary">🗺️ Level Select</button>
+        <button id="btn-pause-home" class="btn btn-ghost">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Level Complete Modal -->
+  <div id="modal-win" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card win-card">
+      <div class="win-stars" id="win-stars">⭐⭐⭐</div>
+      <h2 id="win-title">Level Complete!</h2>
+      <p id="win-subtitle" class="win-sub">Awesome job!</p>
+
+      <div class="win-breakdown">
+        <div class="wb-row"><span>Clear Time</span><b id="win-time">00:12</b></div>
+        <div class="wb-row"><span>Coins Collected</span><b id="win-coins">3 / 3</b></div>
+        <div class="wb-row"><span>Speed Bonus</span><b id="win-speed">+150</b></div>
+        <div class="wb-row total"><span>Level Score</span><b id="win-score">500</b></div>
+      </div>
+
+      <div id="win-unlock-note" class="unlock-note hidden"></div>
+
+      <div class="modal-actions">
+        <button id="btn-next-level" class="btn btn-primary">Next Level ▶</button>
+        <button id="btn-win-replay" class="btn btn-secondary">🔄 Replay for 3★</button>
+        <button id="btn-win-levels" class="btn btn-ghost">🗺️ Level Select</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over / Try Again Modal -->
+  <div id="modal-gameover" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card gameover-card">
+      <div class="gameover-icon">💥</div>
+      <h2 id="gameover-title">Out of Hearts!</h2>
+      <p id="gameover-reason">Watch out for traps and try again!</p>
+      <div class="modal-actions">
+        <button id="btn-retry" class="btn btn-primary">🔄 Try Again</button>
+        <button id="btn-go-levels" class="btn btn-secondary">🗺️ Level Select</button>
+        <button id="btn-go-home" class="btn btn-ghost">🏠 Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Victory Ending Modal (Level 50 Complete!) -->
+  <div id="modal-victory" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card victory-card">
+      <div class="victory-crown">👑</div>
+      <h2>GRAND CHAMPION!</h2>
+      <p class="victory-sub">
+        You defeated <b>The Mind Core</b> and conquered all 50 levels of <b>Mind Quest</b>!
+      </p>
+      <div class="win-breakdown">
+        <div class="wb-row"><span>Total Levels Cleared</span><b id="vic-levels">50 / 50</b></div>
+        <div class="wb-row"><span>Total Stars Earned</span><b id="vic-stars">150 / 150</b></div>
+        <div class="wb-row"><span>Total Coins</span><b id="vic-coins">0</b></div>
+        <div class="wb-row total"><span>Grand Total Score</span><b id="vic-score">0</b></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-vic-levels" class="btn btn-primary">🗺️ Explore All 50 Levels</button>
+        <button id="btn-vic-home" class="btn btn-secondary">🏠 Return Home</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Toast -->
+  <div id="ach-toast" class="ach-toast hidden" role="status" aria-live="polite">
+    <span class="ach-toast-icon" id="ach-toast-icon">🏅</span>
+    <div>
+      <div class="ach-toast-kicker">ACHIEVEMENT UNLOCKED!</div>
+      <div class="ach-toast-title" id="ach-toast-title">First Steps</div>
+    </div>
+    <span class="ach-toast-reward" id="ach-toast-reward">+50 🪙</span>
+  </div>
+
+  <!-- Scripts (Classic defer order so both http:// and file:// work cleanly) -->
+  <script src="src/audio.js" defer></script>
+  <script src="src/storage.js" defer></script>
+  <script src="src/achievements.js" defer></script>
+  <script src="src/levels.js" defer></script>
+  <script src="src/solver.js" defer></script>
+  <script src="src/renderer.js" defer></script>
+  <script src="src/game.js" defer></script>
+  <script src="src/ui.js" defer></script>
+</body>
+</html>
